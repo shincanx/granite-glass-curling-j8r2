@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granite &amp; Glass — Championship Curling</title>
+<link rel="stylesheet" href="css/arena.css">
+</head>
+<body>
+<div id="arena">
+  <header id="broadcast-bar">
+    <div class="brand"><span class="brand-mark">G&amp;G</span>
+      <div><h1>GRANITE &amp; GLASS</h1><p>CHAMPIONSHIP CURLING · SHEET A · LIVE</p></div>
+    </div>
+    <div id="scorebug" aria-label="Score">
+      <div class="bug-team crimson"><span class="dot"></span>CRIMSON <strong id="bug-crimson">0</strong><span id="hammer-crimson" class="hammer" title="Hammer">⚒</span></div>
+      <div class="bug-mid"><span id="bug-end">END 1 / 8</span><span id="bug-stones">STONE 1 OF 16</span></div>
+      <div class="bug-team amber">AMBER <strong id="bug-amber">0</strong><span id="hammer-amber" class="hammer hidden" title="Hammer">⚒</span><span class="dot"></span></div>
+    </div>
+    <div class="bar-actions">
+      <label>AI SKIP <select id="difficulty"><option value="club">Club</option><option value="pro" selected>Pro</option><option value="world">World</option></select></label>
+      <button id="btn-help" type="button">HELP</button>
+      <button id="btn-pause" type="button">PAUSE</button>
+      <button id="btn-sound" type="button">SOUND ON</button>
+      <button id="btn-restart" type="button">RESTART</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="sheet-wrap">
+      <canvas id="sheet" width="760" height="648"></canvas>
+      <div id="turn-banner">Your stone — aim with the mouse</div>
+      <div id="overlay" class="hidden"></div>
+    </section>
+
+    <aside id="side">
+      <section class="card" id="shot-card">
+        <h2>SHOT CALL</h2>
+        <div id="call-title">Draw to the button</div>
+        <p id="call-detail">Place the broom, pick a turn, then hold to charge weight. Sweep hard to hold the line and carry it deeper.</p>
+        <div class="call-grid">
+          <div><span>TURN</span><strong id="call-turn">IN-TURN ⟳ (A/D)</strong></div>
+          <div><span>ICE</span><strong>23.8s hog-to-hog</strong></div>
+          <div><span>COUNT</span><strong id="call-count">House empty</strong></div>
+          <div><span>HAMMER</span><strong id="call-hammer">Crimson</strong></div>
+        </div>
+      </section>
+
+      <section class="card" id="weight-card">
+        <h2>WEIGHT <span id="weight-readout">— hold SPACE or mouse</span></h2>
+        <div id="weight-track">
+          <div class="zone guard" style="left:0;width:18%">GUARD</div>
+          <div class="zone draw" style="left:18%;width:15%">DRAW</div>
+          <div class="zone normal" style="left:33%;width:14%">NORMAL</div>
+          <div class="zone takeout" style="left:47%;width:23%">TAKEOUT</div>
+          <div class="zone peel" style="left:70%;width:30%">PEEL</div>
+          <div id="weight-fill"></div><div id="weight-needle"></div>
+        </div>
+        <div class="sweep-row"><span>SWEEP</span><div class="meter"><div id="sweep-fill"></div></div><span id="sweep-label">move mouse fast</span></div>
+        <div class="sweep-row"><span>STAMINA</span><div class="meter stamina"><div id="stamina-fill"></div></div><span id="stamina-label">fresh</span></div>
+      </section>
+
+      <section class="card" id="ends-card">
+        <h2>ENDS</h2>
+        <table id="ends-table"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>T</th></tr></thead>
+        <tbody>
+          <tr class="crimson-row"><td>CRI</td><td colspan="8" class="blank">—</td><td id="tot-crimson">0</td></tr>
+          <tr class="amber-row"><td>AMB</td><td colspan="8" class="blank">—</td><td id="tot-amber">0</td></tr>
+        </tbody></table>
+        <div id="stones-left"></div>
+      </section>
+
+      <section class="card" id="commentary-card">
+        <h2>COMMENTARY</h2>
+        <div id="ticker">Welcome to Sheet A. Eight ends, hammer with Crimson, ice keen and honest.</div>
+        <ol id="history"></ol>
+      </section>
+
+      <section class="card keys">
+        <span><b>Mouse</b> aim / sweep</span><span><b>Hold SPACE</b> charge</span><span><b>A / D</b> turn</span>
+        <span><b>P</b> pause</span><b>H</b> help</span><span><b>R</b> restart</span><span><b>M</b> mute</span>
+      </section>
+    </aside>
+  </main>
+  <footer><span>Free-guard zone in force for the first five stones · hog-line rule on · closest stone to the button scores</span><span id="footer-note">Draw weight stops at the house — sweep to stretch it</span></footer>
+</div>
+<script type="module" src="js/championship-match.js"></script>
+</body>
+</html>
